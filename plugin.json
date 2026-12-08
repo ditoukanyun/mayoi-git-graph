@@ -1,0 +1,95 @@
+{
+  "name": "git-graph",
+  "displayName": "Git Graph",
+  "version": "0.3.0",
+  "description": "Interactive Git commit graph, branch tree, inline file tree, diffs, and Git actions in the editor area",
+  "mayoi": ">=0.20.0",
+  "main": "main.ts",
+  "activation": [
+    "onStartup",
+    "onCommand:git-graph.open",
+    "onCommand:git-graph.refresh",
+    "onCommand:git-graph.selectRepo",
+    "onPreview:git-graph.editor"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "git-graph.open",
+        "title": "View Git Graph",
+        "title:zh-Hans": "打开 Git Graph"
+      },
+      {
+        "id": "git-graph.refresh",
+        "title": "Refresh Git Graph",
+        "title:zh-Hans": "刷新 Git Graph"
+      },
+      {
+        "id": "git-graph.selectRepo",
+        "title": "Select Git Repository",
+        "title:zh-Hans": "切换 Git 仓库"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g",
+        "command": "git-graph.open"
+      }
+    ],
+    "menus": {
+      "plugins": [
+        { "command": "git-graph.open" },
+        { "command": "git-graph.refresh" },
+        { "command": "git-graph.selectRepo" }
+      ]
+    },
+    "statusItems": [
+      {
+        "id": "git-graph.status",
+        "align": "left",
+        "priority": 40
+      }
+    ],
+    "previews": [
+      {
+        "id": "git-graph.editor",
+        "pattern": "*.gitgraph",
+        "output": "view"
+      }
+    ],
+    "settings": {
+      "maxDepthOfRepoSearch": {
+        "type": "number",
+        "default": 2,
+        "description": "Maximum depth of subfolders to search when discovering Git repositories in the workspace (0 = workspace root only)"
+      },
+      "maxCommits": {
+        "type": "number",
+        "default": 100,
+        "description": "Number of commits to load per page"
+      },
+      "showRemoteBranches": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show remote branches in the graph"
+      },
+      "showTags": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show tags on commits"
+      },
+      "dateFormat": {
+        "type": "string",
+        "default": "datetime",
+        "enum": ["datetime", "relative"],
+        "description": "Commit date format"
+      },
+      "compactFolders": {
+        "type": "boolean",
+        "default": true,
+        "description": "Compact single-child directories in the file tree (e.g. src / pages / basic)"
+      }
+    }
+  }
+}
